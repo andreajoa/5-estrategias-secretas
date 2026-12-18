@@ -1043,3 +1043,6 @@ footer {
     text-align: center;
   }
 }
+
+footer { flex-wrap: wrap; }
+footer a { color: inherit; text-decoration: underline; }

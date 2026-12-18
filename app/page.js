@@ -208,6 +208,7 @@ export default function Home() {
       <footer>
         <span>Margareth Almeida • Comunicação com respeito</span>
         <span>Material educativo • 2026</span>
+        <span>WhatsApp <a href="https://wa.me/5513978141244" target="_blank" rel="noopener noreferrer">(13) 97814-1244</a> • <a href="mailto:contato@neuromargareth.com.br">contato@neuromargareth.com.br</a></span>
       </footer>
     </main>
   );
