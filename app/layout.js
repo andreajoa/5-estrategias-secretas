@@ -13,5 +13,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  return <html lang="pt-BR"><body>{children}</body></html>;
+  return <html lang="pt-BR"><body>{children}<script defer src="/campanha.js" data-pixel="1913379036341918" /></body></html>;
 }

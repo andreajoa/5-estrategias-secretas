@@ -8,7 +8,7 @@ export default function CheckoutForm() {
   const [error,setError]=useState('');
   useEffect(()=>{let active=true;fetch('/api/payment-config',{cache:'no-store'}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok||!d.publishableKey)throw new Error(d.error||'Não foi possível carregar o pagamento.');if(active)setKey(d.publishableKey)}).catch(e=>active&&setError(e.message));return()=>{active=false}},[]);
   const stripe=useMemo(()=>key?loadStripe(key):null,[key]);
-  const fetchClientSecret=useCallback(async()=>{const r=await fetch('/api/create-checkout-session',{method:'POST',cache:'no-store'});const d=await r.json().catch(()=>({}));if(!r.ok||!d.clientSecret)throw new Error(d.error||'Não foi possível iniciar o pagamento.');return d.clientSecret},[]);
+  const fetchClientSecret=useCallback(async()=>{const r=await fetch('/api/create-checkout-session',{method:'POST',cache:'no-store'});const d=await r.json().catch(()=>({}));if(!r.ok||!d.clientSecret)throw new Error(d.error||'Não foi possível iniciar o pagamento.');window.dispatchEvent(new Event("ma:checkout"));return d.clientSecret},[]);
   const options=useMemo(()=>({fetchClientSecret}),[fetchClientSecret]);
   if(error)return <div className="paymentError"><b>O pagamento não carregou.</b><p>{error}</p><button onClick={()=>location.reload()}>Tentar novamente</button></div>;
   if(!stripe)return <div className="paymentLoading"><span></span><b>Carregando pagamento seguro...</b></div>;
